@@ -1,1009 +1,1400 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohammad Taha Sheikh | Android Studio Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    :root {
-      --bg-window: #1e1f22;
-      --bg-panel: #2b2d30;
-      --bg-editor: #1e1f22;
-      --bg-hover: #35373b;
-      --bg-active: #2e436e;
-      --bg-active-soft: #26282e;
-      --border: #393b40;
-      --text: #bcbec4;
-      --text-bright: #dfe1e5;
-      --text-muted: #6f737a;
-      --accent-blue: #3574f0;
-      --accent-green: #57965c;
-      --accent-red: #f75464;
-      --accent-yellow: #e0bb65;
-      --syn-kw: #cf8e6d;
-      --syn-str: #6aab73;
-      --syn-type: #56a8f5;
-      --syn-fn: #56a8f5;
-      --syn-num: #2aacb8;
-      --syn-com: #7a7e85;
-      --syn-ann: #b3ae60;
-      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-code: 'JetBrains Mono', monospace;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Taha Sheikh | Flutter Developer Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #030712;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary-glow: #38bdf8; /* Soft blue */
+            --secondary-glow: #a855f7; /* Violet */
+            --border-glow: rgba(255, 255, 255, 0.08);
+            --gradient-text: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%;
-      background: var(--bg-window);
-      color: var(--text);
-      font-family: var(--font-ui);
-      font-size: 13px;
-      overflow: hidden;
-    }
+        /* Base Resets */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
 
-    /* Full IDE Shell */
-    .ide-shell {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      width: 100%;
-      background: var(--bg-window);
-    }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            position: relative;
+        }
 
-    /* TOP TOOLBAR (Android Studio New UI) */
-    .topbar {
-      height: 40px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+        /* Ambient Background Glow */
+        .glowing-blob-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(0,0,0,0) 70%);
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
 
-    .topbar-left, .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+        /* Container */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
 
-    .window-dots {
-      display: flex;
-      gap: 6px;
-      margin-right: 4px;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot.r { background: #ff5f57; }
-    .dot.y { background: #febc2e; }
-    .dot.g { background: #28c840; }
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glow);
+        }
 
-    .as-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: #33363b;
-      color: var(--text-bright);
-      font-weight: 600;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    .as-badge i { color: #3ddc84; }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
 
-    .run-config {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-window);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 12px;
-      color: var(--text-bright);
-      white-space: nowrap;
-    }
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-    .tool-btn {
-      background: transparent;
-      border: 0;
-      color: var(--text);
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s;
-      text-decoration: none;
-    }
-    .tool-btn:hover { background: var(--bg-hover); color: var(--text-bright); }
-    .tool-btn.run { color: var(--accent-green); }
-    .tool-btn.stop { color: var(--accent-red); }
-    .tool-btn.reload { color: var(--accent-yellow); }
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gradient-text);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
 
-    .mobile-toggle { display: none; }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
 
-    /* MAIN WORKSPACE */
-    .workspace {
-      display: flex;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-      position: relative;
-    }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
 
-    /* Far-left narrow tool window strip */
-    .tool-strip {
-      width: 38px;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px 0;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .strip-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .strip-btn:hover { background: var(--bg-hover); }
-    .strip-btn.active { background: var(--bg-active); color: var(--text-bright); }
-    .strip-spacer { flex: 1; }
+        .nav-links a:hover {
+            color: var(--primary-glow);
+        }
 
-    /* Project Explorer */
-    .sidebar {
-      width: 245px;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      flex-shrink: 0;
-    }
-    .panel-header {
-      height: 32px;
-      padding: 0 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--text-bright);
-    }
-    .tree {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px;
-      user-select: none;
-    }
-    .tree-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 8px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 12.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tree-row:hover { background: var(--bg-hover); color: var(--text-bright); }
-    .tree-row.active { background: var(--bg-active); color: #ffffff; }
-    .tree-indent-1 { padding-left: 20px; }
-    .tree-indent-2 { padding-left: 34px; }
-    .ico-folder { color: #d19a66; }
-    .ico-dart { color: #56a8f5; }
-    .ico-md { color: #6aab73; }
-    .ico-yaml { color: #e0bb65; }
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 60px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
 
-    /* Center Editor */
-    .editor-pane {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 0;
-      background: var(--bg-editor);
-    }
-    .editor-tabs {
-      height: 34px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      overflow-x: auto;
-      flex-shrink: 0;
-    }
-    .editor-tabs::-webkit-scrollbar { height: 2px; }
-    .tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 0 12px;
-      font-size: 12px;
-      color: var(--text);
-      border-right: 1px solid var(--border);
-      cursor: pointer;
-      white-space: nowrap;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .tab:hover { background: var(--bg-hover); }
-    .tab.active {
-      background: var(--bg-editor);
-      color: var(--text-bright);
-    }
-    .tab.active::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 2px;
-      background: var(--accent-blue);
-    }
+        .hero-intro {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
 
-    .breadcrumbs {
-      height: 24px;
-      padding: 0 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
-      background: var(--bg-editor);
-      flex-shrink: 0;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
+        .designer-badge {
+            display: inline-flex;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--primary-glow);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
 
-    .code-container {
-      flex: 1;
-      overflow: auto;
-      display: flex;
-      font-family: var(--font-code);
-      font-size: 12.5px;
-      line-height: 1.65;
-      padding: 10px 0;
-    }
-    .line-nums {
-      min-width: 46px;
-      padding: 0 12px 0 8px;
-      text-align: right;
-      color: #4b5059;
-      border-right: 1px solid #2b2d30;
-      user-select: none;
-      flex-shrink: 0;
-    }
-    .code-body {
-      padding: 0 16px;
-      white-space: pre;
-      color: var(--text-bright);
-      flex: 1;
-    }
-    .kw { color: var(--syn-kw); font-weight: 500; }
-    .str { color: var(--syn-str); }
-    .ty { color: var(--syn-type); }
-    .fn { color: var(--syn-fn); }
-    .num { color: var(--syn-num); }
-    .com { color: var(--syn-com); font-style: italic; }
-    .ann { color: var(--syn-ann); }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+        }
 
-    /* Bottom Logcat / Terminal inside Editor */
-    .logcat {
-      height: 115px;
-      background: var(--bg-panel);
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
-    .logcat-tabs {
-      height: 28px;
-      padding: 0 10px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 11.5px;
-    }
-    .logcat-tab { color: var(--text-muted); font-weight: 500; }
-    .logcat-tab.active {
-      color: var(--text-bright);
-      border-bottom: 2px solid var(--accent-blue);
-      height: 100%;
-      display: inline-flex;
-      align-items: center;
-    }
-    .logcat-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px 12px;
-      font-family: var(--font-code);
-      font-size: 11.5px;
-      line-height: 1.5;
-      background: var(--bg-editor);
-    }
-    .log-ok { color: #6aab73; }
-    .log-info { color: #56a8f5; }
-    .log-warn { color: #e0bb65; }
+        .hero-title span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    /* Right Running Devices / Emulator Panel */
-    .emulator-pane {
-      width: 310px;
-      background: var(--bg-panel);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      flex-shrink: 0;
-    }
-    .emulator-body {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-    .phone-frame {
-      width: 248px;
-      min-height: 455px;
-      max-height: 100%;
-      background: #121316;
-      border: 8px solid #16171a;
-      border-radius: 30px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #3b3d42;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .phone-status {
-      height: 24px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      color: #a9b1bd;
-      background: #181a1f;
-      flex-shrink: 0;
-    }
-    .phone-appbar {
-      padding: 10px 12px;
-      background: #1f2329;
-      border-bottom: 1px solid #2e3239;
-      font-weight: 600;
-      font-size: 12.5px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .phone-screen {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #dfe1e5;
-    }
-    .p-card {
-      background: #1d1f24;
-      border: 1px solid #2e3138;
-      border-radius: 10px;
-      padding: 10px;
-    }
-    .p-hero-icon {
-      height: 76px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      background: #1a2433;
-      border: 1px solid #2c3e58;
-    }
-    .p-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-    }
-    .p-tag {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: #2b2f38;
-      color: #a6c8ff;
-      border: 1px solid #3a4150;
-    }
-    .p-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .p-btn {
-      flex: 1;
-      min-width: 90px;
-      text-align: center;
-      text-decoration: none;
-      padding: 6px 8px;
-      border-radius: 6px;
-      background: var(--accent-blue);
-      color: #fff;
-      font-weight: 600;
-      font-size: 11px;
-    }
-    .p-btn.ghost {
-      background: #2b2d30;
-      border: 1px solid #43454a;
-      color: #dfe1e5;
-    }
-    .phone-nav {
-      height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #121316;
-      flex-shrink: 0;
-    }
-    .phone-pill {
-      width: 72px;
-      height: 4px;
-      border-radius: 99px;
-      background: #4b5059;
-    }
+        /* WORKSPACE CONTAINER (IDE + TERMINAL PHONE) */
+        .workspace-container {
+            background: #11111b;
+            border: 1px solid #232334;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.8);
+            display: grid;
+            grid-template-columns: 220px 1fr 340px;
+            height: 600px;
+            margin-top: 2rem;
+        }
 
-    /* BOTTOM STATUS BAR */
-    .statusbar {
-      height: 24px;
-      background: var(--bg-panel);
-      border-top: 1px solid var(--border);
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-      gap: 10px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .status-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .status-ok { color: #6aab73; }
+        /* Left Panel - File Explorer */
+        .ide-sidebar {
+            background: #0d0d15;
+            border-right: 1px solid #232334;
+            padding: 1rem;
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: #71719a;
+            overflow-y: auto;
+        }
 
-    /* RESPONSIVE: TABLET (<= 1024px) */
-    @media (max-width: 1024px) {
-      .sidebar { width: 205px; }
-      .emulator-pane { width: 265px; }
-      .phone-frame { width: 228px; }
-      .hide-tablet { display: none; }
-    }
+        .sidebar-title {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: #a0a0cd;
+        }
 
-    /* RESPONSIVE: MOBILE (<= 768px) — Keeps full Android Studio desktop look */
-    @media (max-width: 768px) {
-      .mobile-toggle { display: inline-flex; }
-      .window-dots, .run-config, .hide-mobile, .tool-strip { display: none; }
-      .sidebar {
-        position: absolute;
-        left: 0; top: 0; bottom: 0;
-        z-index: 40;
-        width: 245px;
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-        box-shadow: 12px 0 30px rgba(0,0,0,0.5);
-      }
-      .sidebar.open { transform: translateX(0); }
-      .emulator-pane {
-        position: absolute;
-        right: 0; top: 0; bottom: 0;
-        z-index: 40;
-        width: min(300px, 88vw);
-        transform: translateX(100%);
-        transition: transform 0.2s ease;
-        box-shadow: -12px 0 30px rgba(0,0,0,0.5);
-      }
-      .emulator-pane.open { transform: translateX(0); }
-      .logcat { height: 95px; }
-      .code-container { font-size: 11.5px; }
-    }
-  </style>
+        .folder-tree {
+            list-style: none;
+        }
+
+        .tree-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .tree-item:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tree-item.active {
+            color: var(--primary-glow);
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .tree-item i {
+            font-size: 0.85rem;
+        }
+
+        .tree-sub {
+            padding-left: 12px;
+            border-left: 1px dashed #232334;
+            margin-left: 6px;
+        }
+
+        /* Center Panel - Code Editor Window */
+        .ide-editor {
+            background: #11111b;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-right: 1px solid #232334;
+        }
+
+        .editor-tabs {
+            background: #0d0d15;
+            display: flex;
+            border-bottom: 1px solid #232334;
+            height: 35px;
+        }
+
+        .tab {
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: #71719a;
+            border-right: 1px solid #232334;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: #11111b;
+            color: #ffffff;
+            border-top: 2px solid var(--primary-glow);
+        }
+
+        .code-area {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .code-scroller {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: #a9b2c3;
+            white-space: pre-wrap;
+        }
+
+        /* Code Syntax Highlighting */
+        .keyword { color: #f472b6; font-weight: 600; } /* Class, import, return */
+        .type { color: #fbbf24; } /* Widget types, State */
+        .string { color: #34d399; } /* Strings */
+        .function { color: #60a5fa; } /* Methods, override */
+        .comment { color: #6b7280; font-style: italic; }
+
+        /* Right Panel - Emulator Frame */
+        .ide-emulator-panel {
+            background: #09090f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .emulator-title {
+            font-family: var(--font-code);
+            font-size: 0.7rem;
+            color: #5c6370;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Simulated Mobile Phone viewport */
+        .phone-mockup {
+            width: 260px;
+            height: 500px;
+            background: #000;
+            border-radius: 36px;
+            border: 10px solid #232334;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 18px;
+            background: #232334;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 100;
+        }
+
+        .phone-viewport {
+            width: 100%;
+            height: 100%;
+            background: #050811; 
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TERMINAL TOP HEADER BAR IN PHONE */
+        .phone-terminal-header {
+            height: 40px;
+            background: #0f172a;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            padding: 14px 10px 0 10px;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .terminal-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .terminal-dot.red { background-color: #ef4444; }
+        .terminal-dot.yellow { background-color: #eab308; }
+        .terminal-dot.green { background-color: #22c55e; }
+
+        .terminal-title-text {
+            color: #64748b;
+            font-family: var(--font-code);
+            font-size: 0.55rem;
+            margin-left: 6px;
+        }
+
+        /* Phone Screen Content / Slides */
+        .phone-screen-content {
+            flex-grow: 1;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            color: #f3f4f6;
+            transition: all 0.3s ease;
+        }
+
+        /* Screen Styling variables per app */
+        .app-header {
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .app-slide-img {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .app-slide-img i {
+            z-index: 2;
+        }
+
+        .app-slide-img::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.6));
+            z-index: 1;
+        }
+
+        .app-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .app-badge {
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Terminal styling for fallback/logs */
+        .phone-code-terminal {
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            font-family: var(--font-code);
+            font-size: 0.65rem;
+            line-height: 1.4;
+            color: #38bdf8;
+            overflow-y: auto;
+        }
+
+        /* Sections and general styling */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.15);
+        }
+
+        /* About & Stats Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glow);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glow);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--primary-glow);
+            color: var(--primary-glow);
+        }
+
+        /* Experience Timeline */
+        .timeline-box {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-card {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-glow-line {
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: -3rem;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+        }
+
+        .timeline-card:last-child .timeline-glow-line {
+            display: none;
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: 19px;
+            top: 24px;
+            width: 24px;
+            height: 24px;
+            background: var(--bg-dark);
+            border: 4px solid var(--primary-glow);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .timeline-inner {
+            margin-left: 80px;
+        }
+
+        .time-badge {
+            background: var(--gradient-text);
+            color: #030712;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-bullets li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary-glow);
+        }
+
+        /* Projects Section */
+        .projects-masonry {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .proj-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .proj-desc-bullets {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .proj-desc-bullets li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .proj-desc-bullets li::before {
+            content: '▫';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-glow);
+        }
+
+        .proj-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .proj-tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glow);
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Education Layout */
+        .edu-flex {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .edu-card {
+            border-left: 4px solid var(--primary-glow);
+        }
+
+        /* Achievements Styling */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .achievement-card {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .achievement-icon {
+            font-size: 2.2rem;
+            color: var(--primary-glow);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* Contact Box Section */
+        .contact-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+            border: 2px solid rgba(56, 189, 248, 0.2);
+            border-radius: 32px;
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card-sub {
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--border-glow);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card-sub:hover {
+            border-color: var(--primary-glow);
+            transform: translateY(-5px);
+        }
+
+        .contact-card-sub i {
+            font-size: 1.75rem;
+            color: var(--primary-glow);
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-glow {
+            display: inline-flex;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: #030712;
+            background: var(--gradient-text);
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            background: #020617;
+            border-top: 1px solid var(--border-glow);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .workspace-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .ide-sidebar {
+                display: block;
+                max-height: 150px;
+                border-right: none;
+                border-bottom: 1px solid #232334;
+            }
+            .ide-editor {
+                height: 350px;
+                border-right: none;
+            }
+            .ide-emulator-panel {
+                padding: 2rem 1rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .edu-flex {
+                grid-template-columns: 1fr;
+            }
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+        section { scroll-margin-top: 80px; }
+        .hero-actions { display:flex; gap:1.25rem; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:1.5rem; }
+        .hero-actions a:not(.btn-glow) { color:var(--text-muted); font-size:1.5rem; }
+        .hero-actions a:not(.btn-glow):hover { color:var(--primary-glow); }
+        .avatar { width:140px; height:140px; object-fit:cover; border-radius:50%; border:3px solid var(--primary-glow); margin-bottom:1.5rem; }
+        .proj-sub { color:var(--primary-glow); font-size:0.85rem; font-weight:700; margin-bottom:0.5rem; }
+        .proj-links { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem; }
+        .proj-links a { color:var(--text-main); text-decoration:none; font-size:0.8rem; font-weight:600; border:1px solid var(--border-glow); border-radius:8px; padding:0.5rem 0.9rem; }
+        .proj-links a:hover { border-color:var(--primary-glow); color:var(--primary-glow); }
+        .menu-btn { display:none; background:none; border:0; color:var(--text-main); font-size:1.4rem; cursor:pointer; }
+        .js .reveal { opacity:0; translate:0 30px; transition:opacity .6s, translate .6s, transform .4s; }
+        .js .reveal.show { opacity:1; translate:0 0; }
+        @media (max-width: 992px) {
+            .workspace-container { grid-template-columns:minmax(0,1fr); }
+            .menu-btn { display:block; }
+            .nav-links { display:none; position:absolute; top:80px; left:0; width:100%; flex-direction:column; gap:1.25rem; padding:1.5rem 2rem; background:#030712; }
+            .nav-links.open { display:flex; }
+        }
+        @media (max-width: 600px) {
+            .container { padding:0 1.1rem; }
+            .hero-title { font-size:2.2rem; letter-spacing:-1px; }
+            .section-title { font-size:2rem; }
+            .logo { font-size:1.1rem; }
+            .glass-card { padding:1.5rem; }
+            .timeline-inner { margin-left:56px; }
+        }
+        .projects-masonry { grid-template-columns:repeat(auto-fill, minmax(min(100%,340px),1fr)); }
+        html { overflow-x: clip; }
+    </style>
 </head>
 <body>
-  <div class="ide-shell">
-    <!-- Top Android Studio Toolbar -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="window-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-        <button class="tool-btn mobile-toggle" id="btn-explorer" title="Project Explorer"><i class="fa-solid fa-folder-tree"></i></button>
-        <div class="as-badge"><i class="fa-brands fa-android"></i><span>taha_portfolio</span></div>
-        <div class="run-config"><i class="fa-solid fa-mobile-screen" style="color:#56a8f5;"></i> Pixel 8 Pro · API 35</div>
-        <div class="run-config hide-tablet"><i class="fa-solid fa-code-branch" style="color:#a9b7c6;"></i> main</div>
-      </div>
-      <div class="topbar-right">
-        <button class="tool-btn run" onclick="runHotReload('Run succeeded — APK built in 2.4s')" title="Run 'main.dart'"><i class="fa-solid fa-play"></i></button>
-        <button class="tool-btn reload" onclick="runHotReload('Performing hot reload... Synced 6 projects in 312ms')" title="Hot Reload"><i class="fa-solid fa-bolt"></i></button>
-        <button class="tool-btn stop hide-mobile" onclick="runHotReload('App paused on Pixel 8 Pro')" title="Stop"><i class="fa-solid fa-stop"></i></button>
-        <a class="tool-btn" href="https://github.com/technotaha" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a class="tool-btn" href="https://in.linkedin.com/in/mohammad-taha-sheikh" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <button class="tool-btn mobile-toggle" id="btn-emulator" title="Running Devices"><i class="fa-solid fa-mobile-screen-button"></i></button>
-      </div>
+
+    <div class="glowing-blob-1"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Mohammad Taha Sheikh<span class="logo-dot"></span></a>
+            <button class="menu-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
     </header>
 
-    <!-- Main IDE Workspace -->
-    <div class="workspace">
-      <!-- Left Tool Window Strip -->
-      <aside class="tool-strip">
-        <button class="strip-btn active" title="Project"><i class="fa-solid fa-folder"></i></button>
-        <button class="strip-btn" title="Search" onclick="selectFile('skills')"><i class="fa-solid fa-magnifying-glass"></i></button>
-        <button class="strip-btn" title="Git" onclick="selectFile('experience')"><i class="fa-solid fa-code-branch"></i></button>
-        <button class="strip-btn" title="Contact" onclick="selectFile('contact')"><i class="fa-solid fa-envelope"></i></button>
-        <div class="strip-spacer"></div>
-        <button class="strip-btn" title="About" onclick="selectFile('main')"><i class="fa-solid fa-user"></i></button>
-      </aside>
-
-      <!-- Project Explorer Sidebar -->
-      <aside class="sidebar" id="sidebar">
-        <div class="panel-header">
-          <span>Project</span>
-          <i class="fa-solid fa-ellipsis-vertical" style="color:var(--text-muted);font-size:11px;"></i>
-        </div>
-        <div class="tree" id="file-tree">
-          <div class="tree-row"><i class="fa-solid fa-chevron-down" style="font-size:9px;color:var(--text-muted);"></i><i class="fa-solid fa-folder-open ico-folder"></i><span>taha_portfolio</span></div>
-          <div class="tree-row tree-indent-1"><i class="fa-solid fa-chevron-down" style="font-size:9px;color:var(--text-muted);"></i><i class="fa-solid fa-folder-open ico-folder"></i><span>lib</span></div>
-          <div class="tree-row tree-indent-2 active" data-file="main"><i class="fa-solid fa-file-code ico-dart"></i><span>main.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="experience"><i class="fa-solid fa-file-code ico-dart"></i><span>experience.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="skills"><i class="fa-solid fa-file-code ico-dart"></i><span>skills.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="education"><i class="fa-solid fa-file-code ico-dart"></i><span>education.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="contact"><i class="fa-solid fa-file-code ico-dart"></i><span>contact.dart</span></div>
-          <div class="tree-row tree-indent-1"><i class="fa-solid fa-chevron-down" style="font-size:9px;color:var(--text-muted);"></i><i class="fa-solid fa-folder-open ico-folder"></i><span>projects</span></div>
-          <div class="tree-row tree-indent-2" data-file="wowfashion"><i class="fa-solid fa-file-code ico-dart"></i><span>wow_fashion.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="fieldforce"><i class="fa-solid fa-file-code ico-dart"></i><span>field_force.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="xlock"><i class="fa-solid fa-file-code ico-dart"></i><span>xlock.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="hostelova"><i class="fa-solid fa-file-code ico-dart"></i><span>hostelova.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="cricworld"><i class="fa-solid fa-file-code ico-dart"></i><span>cricworld.dart</span></div>
-          <div class="tree-row tree-indent-2" data-file="lapubook"><i class="fa-solid fa-file-code ico-dart"></i><span>lapubook.dart</span></div>
-          <div class="tree-row tree-indent-1" data-file="achievements"><i class="fa-solid fa-file-lines ico-md"></i><span>ACHIEVEMENTS.md</span></div>
-          <div class="tree-row tree-indent-1" data-file="pubspec"><i class="fa-solid fa-gear ico-yaml"></i><span>pubspec.yaml</span></div>
-        </div>
-      </aside>
-
-      <!-- Center Code Editor + Logcat -->
-      <main class="editor-pane">
-        <div class="editor-tabs" id="editor-tabs"></div>
-        <div class="breadcrumbs" id="breadcrumbs"></div>
-        <div class="code-container">
-          <div class="line-nums" id="line-nums"></div>
-          <div class="code-body" id="code-body"></div>
-        </div>
-        <div class="logcat">
-          <div class="logcat-tabs">
-            <span class="logcat-tab active">Run</span>
-            <span class="logcat-tab">Logcat</span>
-            <span class="logcat-tab">Terminal</span>
-          </div>
-          <div class="logcat-body" id="logcat-body">
-            <div class="log-info">Launching lib/main.dart on Pixel 8 Pro in debug mode...</div>
-            <div class="log-ok">✓ Built build/app/outputs/flutter-apk/app-debug.apk</div>
-            <div>I/flutter: Mohammad Taha Sheikh Portfolio initialized — 6 production apps loaded.</div>
-          </div>
-        </div>
-      </main>
-
-      <!-- Right Emulator / Running Devices Panel -->
-      <aside class="emulator-pane" id="emulator-pane">
-        <div class="panel-header">
-          <span><i class="fa-solid fa-mobile-screen" style="color:#3ddc84;margin-right:6px;"></i>Running Devices</span>
-          <span style="font-size:10px;color:var(--text-muted);" id="emu-device-label">Pixel 8 Pro</span>
-        </div>
-        <div class="emulator-body">
-          <div class="phone-frame">
-            <div class="phone-status">
-              <span>09:41</span>
-              <span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-intro">
+                <span class="designer-badge">Flutter & Mobile App Specialist</span>
+                <h1 class="hero-title">Developing Seamless <span>Cross-Platform Interfaces</span></h1>
+                <p class="section-subtitle">Mohammad Taha Sheikh · Flutter &amp; Android Developer building apps with GetX, Clean Architecture, REST APIs, Firebase and Supabase</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-glow">View Projects</a>
+                    <a href="https://github.com/technotaha" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://in.linkedin.com/in/mohammad-taha-sheikh" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://youtube.com/@technotaha" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
             </div>
-            <div class="phone-appbar" id="phone-appbar"></div>
-            <div class="phone-screen" id="phone-screen"></div>
-            <div class="phone-nav"><div class="phone-pill"></div></div>
-          </div>
+
+            <!-- THE IDE WORKSPACE CONTAINER -->
+            <div class="workspace-container">
+                
+                <!-- 1. LEFT SIDEBAR: Interactive Project Selector -->
+                <div class="ide-sidebar">
+                    <div class="sidebar-title">Project Explorer</div>
+                    <ul class="folder-tree">
+                        <li class="tree-item"><i class="fa-solid fa-folder-open" style="color: #f1c40f;"></i> apps</li>
+                        <ul class="folder-tree tree-sub">
+                            <li class="tree-item active" data-id="wowfashion" onclick="selectProject('wowfashion')">
+                                <i class="fa-solid fa-file-code" style="color: #fb7185;"></i> wowfashion.dart
+                            </li>
+                            <li class="tree-item" data-id="fieldforce" onclick="selectProject('fieldforce')">
+                                <i class="fa-solid fa-file-code" style="color: #38bdf8;"></i> fieldforce.dart
+                            </li>
+                            <li class="tree-item" data-id="xlock" onclick="selectProject('xlock')">
+                                <i class="fa-solid fa-file-code" style="color: #f97316;"></i> xlock.dart
+                            </li>
+                            <li class="tree-item" data-id="hostelova" onclick="selectProject('hostelova')">
+                                <i class="fa-solid fa-file-code" style="color: #f472b6;"></i> hostelova.dart
+                            </li>
+                            <li class="tree-item" data-id="cricworld" onclick="selectProject('cricworld')">
+                                <i class="fa-solid fa-file-code" style="color: #fbbf24;"></i> cricworld.dart
+                            </li>
+                            <li class="tree-item" data-id="lapubook" onclick="selectProject('lapubook')">
+                                <i class="fa-solid fa-file-code" style="color: #41b883;"></i> lapubook.dart
+                            </li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <!-- 2. MIDDLE PANEL: Active Interactive Code Window -->
+                <div class="ide-editor">
+                    <div class="editor-tabs">
+                        <div class="tab active" id="editor-tab-title"><i class="fa-solid fa-file-code" style="color: #fb7185;"></i> wowfashion.dart</div>
+                        <div class="tab"><i class="fa-solid fa-file-code" style="color: #71719a;"></i> main.dart</div>
+                    </div>
+                    <div class="code-area">
+                        <!-- Dynamic Code View -->
+                        <div class="code-scroller" id="editor-code">
+<!-- Code loaded dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. RIGHT PANEL: Emulator Running LIVE FLUTTER mock up based on click -->
+                <div class="ide-emulator-panel">
+                    <div class="emulator-title" id="emulator-device-title"><i class="fa-solid fa-terminal"></i> Android - LapuBook</div>
+                    
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="phone-viewport">
+                            
+                            <!-- Terminal top controls -->
+                            <div class="phone-terminal-header">
+                                <span class="terminal-dot red"></span>
+                                <span class="terminal-dot yellow"></span>
+                                <span class="terminal-dot green"></span>
+                                <span class="terminal-title-text" id="phone-terminal-header-text">sh - lapubook run</span>
+                            </div>
+
+                            <!-- Mobile App Viewport Canvas -->
+                            <div class="phone-screen-content" id="phone-app-screen">
+<!-- App UI Screen injected dynamically via JS -->
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
-      </aside>
-    </div>
+    </section>
 
-    <!-- Bottom Status Bar -->
-    <footer class="statusbar">
-      <div class="status-group">
-        <span class="status-ok"><i class="fa-solid fa-circle-check"></i> Gradle sync finished</span>
-        <span>Flutter · Dart</span>
-      </div>
-      <div class="status-group">
-        <span id="status-file">lib/main.dart</span>
-        <span class="hide-mobile">UTF-8</span>
-        <span class="hide-mobile">LF</span>
-        <span>Spaces: 2</span>
-      </div>
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <img class="avatar" src="assets/taha.jpg" alt="Mohammad Taha Sheikh" onerror="this.remove()">
+                    <h3 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 1.5rem;">Designing performance-focused applications from Lucknow.</h3>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.2rem;">
+                        Currently developing mobile products at Tech FusionCode Technologies Pvt. Ltd. I focus on optimizing API architectures, crafting responsive interfaces, and establishing structured state management systems with Dart and Firebase.
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.2rem;">
+                        My process emphasizes building clean, modular systems using GetX, MVVM and Clean Architecture patterns. Outside of application design, I apply technical problem-solving skills to desktop/hardware diagnostics, digital graphic design, and custom video production.
+                    </p>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-num">200+</div><div style="color: var(--text-muted); font-size: 0.9rem;">Tickets Resolved</div></div>
+                    <div class="stat-item"><div class="stat-num">6</div><div style="color: var(--text-muted); font-size: 0.9rem;">Core Projects</div></div>
+                    <div class="stat-item"><div class="stat-num">2026</div><div style="color: var(--text-muted); font-size: 0.9rem;">BCA Grad</div></div>
+                    <div class="stat-item"><div class="stat-num">8.5</div><div style="color: var(--text-muted); font-size: 0.9rem;">CGPA</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core <span>Expertise</span></h2>
+            </div>
+            <div class="skills-grid">
+                <div class="glass-card reveal">
+                    <h3>Languages</h3>
+                    <div class="skill-pill-container">
+                        <span class="skill-pill">Dart</span>
+                        <span class="skill-pill">Python</span>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3>Frameworks & UI/UX</h3>
+                    <div class="skill-pill-container">
+                        <span class="skill-pill">Flutter</span>
+                        <span class="skill-pill">Android SDK</span>
+                        <span class="skill-pill">Material Design</span>
+                        <span class="skill-pill">Custom UI</span>
+                        <span class="skill-pill">Animations</span>
+                        <span class="skill-pill">Responsive Design</span>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3>State & Storage</h3>
+                    <div class="skill-pill-container">
+                        <span class="skill-pill">GetX</span>
+                        <span class="skill-pill">Riverpod</span>
+                        <span class="skill-pill">Firebase Firestore</span>
+                        <span class="skill-pill">Realtime Database</span>
+                        <span class="skill-pill">SqfLite</span>
+                        <span class="skill-pill">GetStorage</span>
+                        <span class="skill-pill">SharedPreferences</span>
+                        <span class="skill-pill">Supabase</span>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3>Design, Media & Marketing</h3>
+                    <div class="skill-pill-container">
+                        <span class="skill-pill">Graphic Design</span>
+                        <span class="skill-pill">Thumbnail Design</span>
+                        <span class="skill-pill">Banner Design</span>
+                        <span class="skill-pill">Social Media Creatives</span>
+                        <span class="skill-pill">Video Editing</span>
+                        <span class="skill-pill">Content Creation</span>
+                        <span class="skill-pill">Digital Marketing</span>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3>Hardware & Systems</h3>
+                    <div class="skill-pill-container">
+                        <span class="skill-pill">PC Assembling</span>
+                        <span class="skill-pill">Hardware Diagnostics</span>
+                        <span class="skill-pill">Laptop Troubleshooting</span>
+                        <span class="skill-pill">Performance Tuning</span>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3>Architecture & Tools</h3>
+                    <div class="skill-pill-container">
+                        <span class="skill-pill">MVVM</span>
+                        <span class="skill-pill">Clean Architecture</span>
+                        <span class="skill-pill">MVC</span>
+                        <span class="skill-pill">Design Patterns</span>
+                        <span class="skill-pill">REST APIs</span>
+                        <span class="skill-pill">Firebase Auth</span>
+                        <span class="skill-pill">FCM</span>
+                        <span class="skill-pill">Git</span>
+                        <span class="skill-pill">GitHub</span>
+                        <span class="skill-pill">Android Studio</span>
+                        <span class="skill-pill">VS Code</span>
+                        <span class="skill-pill">Firebase Console</span>
+                        <span class="skill-pill">Play Store Deployment</span>
+                        <span class="skill-pill">Debugging</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Work <span>History</span></h2>
+            </div>
+            <div class="timeline-box">
+                <div class="timeline-card">
+                    <div class="timeline-glow-line"></div>
+                    <div class="timeline-node"></div>
+                    <div class="timeline-inner">
+                        <span class="time-badge">January 2026 – Present</span>
+                        <h4 style="font-size: 1.5rem; font-weight: 700;">Flutter & Android Developer</h4>
+                        <div style="color: var(--primary-glow); font-weight: 600;">Tech FusionCode Technologies Pvt. Ltd.</div>
+                        <ul class="timeline-bullets">
+                            <li>Design, develop, and maintain modular mobile applications using Flutter and native Android frameworks.</li>
+                            <li>Configure backend interfaces, implement secure REST APIs, and verify fluid mobile experiences.</li>
+                            <li>Integrate Firebase configurations, coordinate database security, and build real-time responsive data channels.</li>
+                            <li>Debug codebase assets to identify system anomalies, successfully resolving 200+ development tickets.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured <span>Projects</span></h2>
+            </div>
+            <div class="projects-masonry">
+                
+                <div class="glass-card reveal">
+                    <h3 class="proj-title"><i class="fa-solid fa-shirt" style="color:#fb7185;"></i> WOW Fashion</h3>
+                    <p class="proj-sub">Custom E-Commerce Mobile App</p>
+                    <ul class="proj-desc-bullets"><li>English/Arabic app with custom stitching wizard, Virtual Try-On and tier-locked products.</li><li>REST APIs, guest cart merging, loyalty points, COD, Telr, Tabby and Tamara payments.</li></ul>
+                    <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">GetX</span><span class="proj-tag">REST API</span><span class="proj-tag">BNPL</span></div>
+                    <div class="proj-links"><a href="https://play.google.com/store/apps/details?id=com.wow.fashion" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Play Store</a><a href="https://apps.apple.com/ae/app/wow-fashions/id6751228365" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a></div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3 class="proj-title"><i class="fa-solid fa-users-gear" style="color:#38bdf8;"></i> Field Force</h3>
+                    <p class="proj-sub">Workforce & Attendance Management</p>
+                    <ul class="proj-desc-bullets"><li>Attendance, employee onboarding, site assignments, wages and overtime.</li><li>REST APIs, KPI dashboards, attendance history and reusable components.</li></ul>
+                    <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">GetX</span><span class="proj-tag">Clean Architecture</span><span class="proj-tag">REST API</span></div>
+                    <div class="proj-links"><a href="https://fieldforce.ae" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a></div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3 class="proj-title"><i class="fa-solid fa-lock" style="color:#f97316;"></i> XLock</h3>
+                    <p class="proj-sub">Device Management & EMI Locker</p>
+                    <ul class="proj-desc-bullets"><li>Role-based dashboards, customer management and device registration.</li><li>FCM, QR-based device identification and remote device management.</li></ul>
+                    <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">GetX</span><span class="proj-tag">FCM</span><span class="proj-tag">REST API</span></div>
+                    <div class="proj-links"><a href="https://play.google.com/store/apps/details?id=com.solution.xlock" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Play Store</a><a href="https://www.xlock.info/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a></div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3 class="proj-title"><i class="fa-solid fa-bed" style="color:#f472b6;"></i> Hostelova</h3>
+                    <p class="proj-sub">Hostel & PG Management Platform</p>
+                    <ul class="proj-desc-bullets"><li>Tenant onboarding, room allocation, rent tracking, bookings and admin dashboards.</li><li>Supabase, Razorpay, billing, transaction history and role-based authentication.</li></ul>
+                    <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">Supabase</span><span class="proj-tag">Razorpay</span><span class="proj-tag">REST API</span></div>
+                    <div class="proj-links"><a href="https://play.google.com/store/apps/details?id=com.stuk.hostelova" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Play Store</a><a href="https://www.hostelova.in" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a></div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3 class="proj-title"><i class="fa-solid fa-baseball-bat-ball" style="color:#fbbf24;"></i> CricWorld</h3>
+                    <p class="proj-sub">Live Cricket Scoring Platform</p>
+                    <ul class="proj-desc-bullets"><li>Ball-by-ball live scoring, scorecards, player statistics and tournament management.</li><li>Supabase, REST APIs, Firebase Cloud Messaging and AdMob.</li></ul>
+                    <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">GetX</span><span class="proj-tag">Supabase</span><span class="proj-tag">Web</span></div>
+                    <div class="proj-links"><a href="https://play.google.com/store/apps/details?id=com.tt.cricworld" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Play Store</a><a href="https://www.cricworld.club/landing" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a></div>
+                </div>
+                <div class="glass-card reveal">
+                    <h3 class="proj-title"><i class="fa-solid fa-wallet" style="color:#41b883;"></i> LapuBook</h3>
+                    <p class="proj-sub">Distributor & Retailer Management</p>
+                    <ul class="proj-desc-bullets"><li>Secure authentication and role-based dashboards for retailers, distributors and field officers.</li><li>UPI payments, retailer collections, transaction history and ledger management.</li></ul>
+                    <div class="proj-tags"><span class="proj-tag">Flutter</span><span class="proj-tag">GetX</span><span class="proj-tag">UPI</span><span class="proj-tag">REST API</span></div>
+                    <div class="proj-links"><a href="https://lapubook.com/Auth/Login" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional <span>Achievements</span></h2>
+            </div>
+            <div class="achievement-grid">
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div>
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">3rd Place - Smart India Hackathon</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Secured 3rd Position among 70 competing teams in the SIH Internal Round at Integral University, Lucknow, by presenting structured software architectures.
+                        </p>
+                    </div>
+                </div>
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Applied Data Science with Python</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Completed a 12-week intensive blended program focusing on data structures, analytical modeling, and library integration.
+                        </p>
+                    </div>
+                </div>
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div>
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">AI Agents Intensive Course</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Acquired practical development knowledge building intelligent workflows in collaboration with Google and Kaggle.
+                        </p>
+                    </div>
+                </div>
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon"><i class="fa-solid fa-palette"></i></div>
+                    <div>
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">National Level UI/UX Hackathon</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Participated in Pixel Verse - Unstop, delivering modern mobile interface screens within strict timeline boundaries.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Education</h2>
+            </div>
+            <div class="edu-flex">
+                <div class="glass-card edu-card">
+                    <div style="color: var(--primary-glow); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">Jul 2023 – May 2026</div>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Bachelor of Computer Application (BCA)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.75rem;">Integral University, Lucknow</p>
+                    <div style="font-weight: 700;">CGPA: 8.5 / 10</div>
+                </div>
+                <div class="glass-card edu-card" style="border-left-color: var(--secondary-glow);">
+                    <div style="color: var(--secondary-glow); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">2020 – 2021</div>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Class 12th Standard</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.75rem;">CBSE Board</p>
+                    <div style="font-weight: 700;">Percentage: 60%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="border-bottom: none;">
+        <div class="container">
+            <div class="contact-box">
+                <h2 style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">Let's Build Together</h2>
+                <p style="color: var(--text-muted);">Reach out directly to arrange technical discussions or discuss application structures.</p>
+                <div class="contact-grid">
+                    <a href="mailto:tahashaikh535@gmail.com" class="contact-card-sub">
+                        <i class="fa-solid fa-envelope"></i>
+                        <strong style="display:block; margin-top:0.5rem;">Email</strong>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">tahashaikh535@gmail.com</span>
+                    </a>
+                    <a href="tel:+971501636729" class="contact-card-sub">
+                        <i class="fa-solid fa-phone"></i>
+                        <strong style="display:block; margin-top:0.5rem;">Call</strong>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">+971 50 163 6729</span>
+                    </a>
+                    <a href="https://in.linkedin.com/in/mohammad-taha-sheikh" target="_blank" rel="noopener noreferrer" class="contact-card-sub">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <strong style="display:block; margin-top:0.5rem;">LinkedIn</strong>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">mohammad-taha-sheikh</span>
+                    </a>
+                    <a href="https://github.com/technotaha" target="_blank" rel="noopener" class="contact-card-sub">
+                        <i class="fa-brands fa-github"></i>
+                        <strong style="display:block; margin-top:0.5rem;">GitHub</strong>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">technotaha</span>
+                    </a>
+                    <a href="https://youtube.com/@technotaha" target="_blank" rel="noopener" class="contact-card-sub">
+                        <i class="fa-brands fa-youtube"></i>
+                        <strong style="display:block; margin-top:0.5rem;">YouTube</strong>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">@technotaha</span>
+                    </a>
+                </div>
+                <a href="mailto:tahashaikh535@gmail.com" class="btn-glow">Send Message</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mohammad Taha Sheikh. Built using HTML, CSS, and JS.</p>
+        </div>
     </footer>
-  </div>
 
-  <script>
-    const files = {
-      main: {
-        name: 'main.dart',
-        path: 'taha_portfolio › lib › main.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Mohammad Taha Sheikh',
-        appIcon: 'fa-brands fa-flutter',
-        code: `<span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+    <!-- Interactive Workspace Javascript Logic -->
+    <script>
+        const projectData = {
+            wowfashion: {
+                title: "wowfashion.dart", tabTitle: "wowfashion.dart", iconColor: "#fb7185",
+                deviceTitle: "Android - WOW Fashion", terminalHeader: "sh - wowfashion run",
+                code: `<span class="comment">/// WOW Fashion - Custom E-Commerce Mobile App</span>
+<span class="keyword">import</span> <span class="string">'package:get/get.dart'</span>;
 
-<span class="kw">void</span> <span class="fn">main</span>() {
-  <span class="fn">runApp</span>(<span class="kw">const</span> <span class="ty">TahaPortfolioApp</span>());
-}
-
-<span class="kw">class</span> <span class="ty">TahaPortfolioApp</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
-  <span class="kw">const</span> <span class="ty">TahaPortfolioApp</span>({<span class="kw">super</span>.key});
-
-  <span class="kw">final</span> name = <span class="str">'Mohammad Taha Sheikh'</span>;
-  <span class="kw">final</span> role = <span class="str">'Flutter Developer | Mobile App Developer'</span>;
-  <span class="kw">final</span> company = <span class="str">'Tech FusionCode Technologies Pvt. Ltd.'</span>;
-  <span class="kw">final</span> ticketsResolved = <span class="str">'200+'</span>;
-  <span class="kw">final</span> location = <span class="str">'UAE / India'</span>;
-
-  <span class="ann">@override</span>
-  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
-    <span class="kw">return const</span> <span class="ty">DeveloperProfile</span>(
-      stack: [<span class="str">'Flutter'</span>, <span class="str">'Dart'</span>, <span class="str">'GetX'</span>, <span class="str">'Clean Architecture'</span>, <span class="str">'Firebase'</span>, <span class="str">'Supabase'</span>],
-      cgpa: <span class="num">8.5</span>,
-    );
-  }
-}`,
-        ui: `<div class="p-hero-icon"><i class="fa-brands fa-android" style="color:#3ddc84;"></i></div>
-<div class="p-card">
-  <div style="font-weight:700;font-size:13px;color:#fff;">Mohammad Taha Sheikh</div>
-  <div style="color:#56a8f5;font-size:11px;margin-top:2px;">Flutter & Mobile App Developer</div>
-  <div style="color:#a9b1bd;margin-top:6px;">Building cross-platform apps with Flutter, Dart, native Android, GetX, Clean Architecture, REST APIs, Firebase & Supabase.</div>
-  <div class="p-tags">
-    <span class="p-tag">200+ Tickets</span>
-    <span class="p-tag">6 Apps</span>
-    <span class="p-tag">8.5 CGPA</span>
-  </div>
-</div>
-<div class="p-btns">
-  <a class="p-btn" href="mailto:tahashaikh535@gmail.com">Email</a>
-  <a class="p-btn ghost" href="tel:+971501636729">Call UAE</a>
-</div>`
-      },
-      experience: {
-        name: 'experience.dart',
-        path: 'taha_portfolio › lib › experience.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Work Experience',
-        appIcon: 'fa-solid fa-briefcase',
-        code: `<span class="kw">class</span> <span class="ty">WorkExperience</span> {
-  <span class="kw">static const</span> role = <span class="str">'Flutter & Android Developer'</span>;
-  <span class="kw">static const</span> company = <span class="str">'Tech FusionCode Technologies Pvt. Ltd.'</span>;
-  <span class="kw">static const</span> period = <span class="str">'Jan 2026 - Present'</span>;
-
-  <span class="kw">static const</span> highlights = [
-    <span class="str">'Designed, developed & maintained production Flutter & native Android apps.'</span>,
-    <span class="str">'Implemented REST APIs, optimized app performance & responsive UI/UX.'</span>,
-    <span class="str">'Integrated Firebase Auth, Realtime Database and cloud features.'</span>,
-    <span class="str">'Resolved 200+ development tickets for bugs, crashes & performance.'</span>,
+<span class="keyword">class</span> <span class="type">WowFashionController</span> <span class="keyword">extends</span> <span class="type">GetxController</span> {
+  <span class="keyword">final</span> stack = [
+  <span class="string">'Flutter',
+  'GetX',
+  'REST API',
+  'BNPL'</span>,
   ];
 }`,
-        ui: `<div class="p-card">
-  <div class="p-tag" style="display:inline-block;margin-bottom:6px;">Jan 2026 – Present</div>
-  <div style="font-weight:700;color:#fff;">Flutter & Android Developer</div>
-  <div style="color:#56a8f5;font-size:11px;margin-bottom:6px;">Tech FusionCode Technologies Pvt. Ltd.</div>
-  <div style="color:#bcbec4;">• Production Flutter & Android apps<br>• REST APIs & smooth responsive UI/UX<br>• Firebase Auth, RTDB & cloud features<br>• 200+ tickets resolved</div>
-</div>`
-      },
-      skills: {
-        name: 'skills.dart',
-        path: 'taha_portfolio › lib › skills.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Technical Skills',
-        appIcon: 'fa-solid fa-layer-group',
-        code: `<span class="kw">const</span> technicalSkills = {
-  <span class="str">'Languages'</span>: [<span class="str">'Dart'</span>, <span class="str">'Python'</span>],
-  <span class="str">'Frameworks'</span>: [<span class="str">'Flutter'</span>, <span class="str">'Android SDK'</span>],
-  <span class="str">'Architecture'</span>: [<span class="str">'Clean Architecture'</span>, <span class="str">'MVVM'</span>, <span class="str">'MVC'</span>, <span class="str">'GetX'</span>, <span class="str">'Riverpod'</span>],
-  <span class="str">'Backend & APIs'</span>: [<span class="str">'REST API'</span>, <span class="str">'Supabase'</span>, <span class="str">'Firebase Auth'</span>, <span class="str">'FCM'</span>],
-  <span class="str">'Databases'</span>: [<span class="str">'Firestore'</span>, <span class="str">'Realtime DB'</span>, <span class="str">'SQFLite'</span>, <span class="str">'GetStorage'</span>, <span class="str">'SharedPreferences'</span>],
-  <span class="str">'UI/UX'</span>: [<span class="str">'Material Design'</span>, <span class="str">'Custom UI'</span>, <span class="str">'Animations'</span>, <span class="str">'Responsive Design'</span>],
-  <span class="str">'Tools'</span>: [<span class="str">'Git'</span>, <span class="str">'GitHub'</span>, <span class="str">'Android Studio'</span>, <span class="str">'VS Code'</span>, <span class="str">'Firebase Console'</span>],
-};`,
-        ui: `<div class="p-card"><b style="color:#fff;">Languages & Frameworks</b><div class="p-tags"><span class="p-tag">Dart</span><span class="p-tag">Python</span><span class="p-tag">Flutter</span><span class="p-tag">Android SDK</span></div></div>
-<div class="p-card"><b style="color:#fff;">State & Architecture</b><div class="p-tags"><span class="p-tag">Clean Architecture</span><span class="p-tag">MVVM</span><span class="p-tag">GetX</span><span class="p-tag">Riverpod</span></div></div>
-<div class="p-card"><b style="color:#fff;">Backend & Databases</b><div class="p-tags"><span class="p-tag">REST API</span><span class="p-tag">Supabase</span><span class="p-tag">Firebase</span><span class="p-tag">SQFLite</span></div></div>`
-      },
-      wowfashion: {
-        name: 'wow_fashion.dart',
-        path: 'taha_portfolio › projects › wow_fashion.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'WOW Fashion',
-        appIcon: 'fa-solid fa-shirt',
-        code: `<span class="com">/// Custom E-Commerce App (English / Arabic)</span>
-<span class="kw">class</span> <span class="ty">WowFashionProject</span> {
-  <span class="kw">final</span> stack = [<span class="str">'Flutter'</span>, <span class="str">'GetX'</span>, <span class="str">'REST API'</span>, <span class="str">'BNPL'</span>];
-  <span class="kw">final</span> features = [
-    <span class="str">'Custom stitching wizard & Virtual Try-On'</span>,
-    <span class="str">'Tier-locked products & guest cart merging'</span>,
-    <span class="str">'Loyalty points, COD, Telr, Tabby & Tamara payments'</span>,
+                ui: `<div class="app-header"><span><i class="fa-solid fa-shirt"></i> WOW Fashion</span></div>
+<div class="app-slide-img"><i class="fa-solid fa-shirt" style="color:#fb7185;"></i></div><div class="app-card" style="font-size:0.65rem;">English/Arabic app with custom stitching wizard, Virtual Try-On and tier-locked products.</div><div class="app-card" style="font-size:0.65rem;">REST APIs, guest cart merging, loyalty points, COD, Telr, Tabby and Tamara payments.</div>`
+            },
+            fieldforce: {
+                title: "fieldforce.dart", tabTitle: "fieldforce.dart", iconColor: "#38bdf8",
+                deviceTitle: "Android - Field Force", terminalHeader: "sh - fieldforce run",
+                code: `<span class="comment">/// Field Force - Workforce & Attendance Management</span>
+<span class="keyword">import</span> <span class="string">'package:get/get.dart'</span>;
+
+<span class="keyword">class</span> <span class="type">FieldForceController</span> <span class="keyword">extends</span> <span class="type">GetxController</span> {
+  <span class="keyword">final</span> stack = [
+  <span class="string">'Flutter',
+  'GetX',
+  'Clean Architecture',
+  'REST API'</span>,
   ];
 }`,
-        ui: `<div class="p-hero-icon" style="background:#2b1e24;border-color:#593342;"><i class="fa-solid fa-shirt" style="color:#fb7185;"></i></div>
-<div class="p-card"><b style="color:#fff;">WOW Fashion</b><div style="color:#bcbec4;margin-top:4px;">English/Arabic custom e-commerce app with stitching wizard, Virtual Try-On, Telr, Tabby & Tamara.</div><div class="p-tags"><span class="p-tag">Flutter</span><span class="p-tag">GetX</span><span class="p-tag">REST API</span></div></div>
-<div class="p-btns"><a class="p-btn" href="https://play.google.com/store/apps/details?id=com.wow.fashion" target="_blank" rel="noopener">Play Store</a><a class="p-btn ghost" href="https://apps.apple.com/ae/app/wow-fashions/id6751228365" target="_blank" rel="noopener">App Store</a></div>`
-      },
-      fieldforce: {
-        name: 'field_force.dart',
-        path: 'taha_portfolio › projects › field_force.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Field Force',
-        appIcon: 'fa-solid fa-users-gear',
-        code: `<span class="com">/// Workforce & Attendance Management</span>
-<span class="kw">class</span> <span class="ty">FieldForceProject</span> {
-  <span class="kw">final</span> stack = [<span class="str">'Flutter'</span>, <span class="str">'GetX'</span>, <span class="str">'Clean Architecture'</span>, <span class="str">'REST API'</span>];
-  <span class="kw">final</span> features = [
-    <span class="str">'Attendance, onboarding, site assignment & wages'</span>,
-    <span class="str">'Overtime tracking & KPI dashboards'</span>,
-    <span class="str">'Attendance history & reusable components'</span>,
+                ui: `<div class="app-header"><span><i class="fa-solid fa-users-gear"></i> Field Force</span></div>
+<div class="app-slide-img"><i class="fa-solid fa-users-gear" style="color:#38bdf8;"></i></div><div class="app-card" style="font-size:0.65rem;">Attendance, employee onboarding, site assignments, wages and overtime.</div><div class="app-card" style="font-size:0.65rem;">REST APIs, KPI dashboards, attendance history and reusable components.</div>`
+            },
+            xlock: {
+                title: "xlock.dart", tabTitle: "xlock.dart", iconColor: "#f97316",
+                deviceTitle: "Android - XLock", terminalHeader: "sh - xlock run",
+                code: `<span class="comment">/// XLock - Device Management & EMI Locker</span>
+<span class="keyword">import</span> <span class="string">'package:get/get.dart'</span>;
+
+<span class="keyword">class</span> <span class="type">XLockController</span> <span class="keyword">extends</span> <span class="type">GetxController</span> {
+  <span class="keyword">final</span> stack = [
+  <span class="string">'Flutter',
+  'GetX',
+  'FCM',
+  'REST API'</span>,
   ];
 }`,
-        ui: `<div class="p-hero-icon"><i class="fa-solid fa-users-gear" style="color:#38bdf8;"></i></div>
-<div class="p-card"><b style="color:#fff;">Field Force</b><div style="color:#bcbec4;margin-top:4px;">Workforce, attendance, employee onboarding, site assignments, wages & KPI dashboards.</div><div class="p-tags"><span class="p-tag">Clean Arch</span><span class="p-tag">GetX</span></div></div>
-<div class="p-btns"><a class="p-btn" href="https://fieldforce.ae" target="_blank" rel="noopener">Visit Website</a></div>`
-      },
-      xlock: {
-        name: 'xlock.dart',
-        path: 'taha_portfolio › projects › xlock.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'XLock',
-        appIcon: 'fa-solid fa-lock',
-        code: `<span class="com">/// Device Management & EMI Locker App</span>
-<span class="kw">class</span> <span class="ty">XLockProject</span> {
-  <span class="kw">final</span> stack = [<span class="str">'Flutter'</span>, <span class="str">'GetX'</span>, <span class="str">'FCM'</span>, <span class="str">'REST API'</span>];
-  <span class="kw">final</span> features = [
-    <span class="str">'Role-based dashboards & customer management'</span>,
-    <span class="str">'QR-based device identification'</span>,
-    <span class="str">'Remote device management workflows'</span>,
+                ui: `<div class="app-header"><span><i class="fa-solid fa-lock"></i> XLock</span></div>
+<div class="app-slide-img"><i class="fa-solid fa-lock" style="color:#f97316;"></i></div><div class="app-card" style="font-size:0.65rem;">Role-based dashboards, customer management and device registration.</div><div class="app-card" style="font-size:0.65rem;">FCM, QR-based device identification and remote device management.</div>`
+            },
+            hostelova: {
+                title: "hostelova.dart", tabTitle: "hostelova.dart", iconColor: "#f472b6",
+                deviceTitle: "Android - Hostelova", terminalHeader: "sh - hostelova run",
+                code: `<span class="comment">/// Hostelova - Hostel & PG Management Platform</span>
+<span class="keyword">import</span> <span class="string">'package:get/get.dart'</span>;
+
+<span class="keyword">class</span> <span class="type">HostelovaController</span> <span class="keyword">extends</span> <span class="type">GetxController</span> {
+  <span class="keyword">final</span> stack = [
+  <span class="string">'Flutter',
+  'Supabase',
+  'Razorpay',
+  'REST API'</span>,
   ];
 }`,
-        ui: `<div class="p-hero-icon" style="background:#2b221a;border-color:#5b4028;"><i class="fa-solid fa-lock" style="color:#f97316;"></i></div>
-<div class="p-card"><b style="color:#fff;">XLock</b><div style="color:#bcbec4;margin-top:4px;">EMI locker & device management with role-based dashboards, FCM and QR identification.</div><div class="p-tags"><span class="p-tag">Flutter</span><span class="p-tag">FCM</span></div></div>
-<div class="p-btns"><a class="p-btn" href="https://play.google.com/store/apps/details?id=com.solution.xlock" target="_blank" rel="noopener">Play Store</a><a class="p-btn ghost" href="https://www.xlock.info/" target="_blank" rel="noopener">Website</a></div>`
-      },
-      hostelova: {
-        name: 'hostelova.dart',
-        path: 'taha_portfolio › projects › hostelova.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Hostelova',
-        appIcon: 'fa-solid fa-bed',
-        code: `<span class="com">/// Hostel & PG Management Platform</span>
-<span class="kw">class</span> <span class="ty">HostelovaProject</span> {
-  <span class="kw">final</span> stack = [<span class="str">'Flutter'</span>, <span class="str">'Supabase'</span>, <span class="str">'Razorpay'</span>, <span class="str">'REST API'</span>];
-  <span class="kw">final</span> features = [
-    <span class="str">'Tenant onboarding, room allocation & rent tracking'</span>,
-    <span class="str">'Bookings, billing & transaction history'</span>,
-    <span class="str">'Role-based authentication & admin dashboards'</span>,
+                ui: `<div class="app-header"><span><i class="fa-solid fa-bed"></i> Hostelova</span></div>
+<div class="app-slide-img"><i class="fa-solid fa-bed" style="color:#f472b6;"></i></div><div class="app-card" style="font-size:0.65rem;">Tenant onboarding, room allocation, rent tracking, bookings and admin dashboards.</div><div class="app-card" style="font-size:0.65rem;">Supabase, Razorpay, billing, transaction history and role-based authentication.</div>`
+            },
+            cricworld: {
+                title: "cricworld.dart", tabTitle: "cricworld.dart", iconColor: "#fbbf24",
+                deviceTitle: "Android - CricWorld", terminalHeader: "sh - cricworld run",
+                code: `<span class="comment">/// CricWorld - Live Cricket Scoring Platform</span>
+<span class="keyword">import</span> <span class="string">'package:get/get.dart'</span>;
+
+<span class="keyword">class</span> <span class="type">CricWorldController</span> <span class="keyword">extends</span> <span class="type">GetxController</span> {
+  <span class="keyword">final</span> stack = [
+  <span class="string">'Flutter',
+  'GetX',
+  'Supabase',
+  'Web'</span>,
   ];
 }`,
-        ui: `<div class="p-hero-icon" style="background:#2a1d28;border-color:#5a3351;"><i class="fa-solid fa-bed" style="color:#f472b6;"></i></div>
-<div class="p-card"><b style="color:#fff;">Hostelova</b><div style="color:#bcbec4;margin-top:4px;">Hostel & PG management with Supabase, Razorpay billing, room allocation & admin dashboards.</div><div class="p-tags"><span class="p-tag">Supabase</span><span class="p-tag">Razorpay</span></div></div>
-<div class="p-btns"><a class="p-btn" href="https://play.google.com/store/apps/details?id=com.stuk.hostelova" target="_blank" rel="noopener">Play Store</a><a class="p-btn ghost" href="https://www.hostelova.in" target="_blank" rel="noopener">Website</a></div>`
-      },
-      cricworld: {
-        name: 'cricworld.dart',
-        path: 'taha_portfolio › projects › cricworld.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'CricWorld',
-        appIcon: 'fa-solid fa-baseball-bat-ball',
-        code: `<span class="com">/// Live Cricket Scoring Platform (Mobile + Web)</span>
-<span class="kw">class</span> <span class="ty">CricWorldProject</span> {
-  <span class="kw">final</span> stack = [<span class="str">'Flutter'</span>, <span class="str">'GetX'</span>, <span class="str">'Supabase'</span>, <span class="str">'Web'</span>];
-  <span class="kw">final</span> features = [
-    <span class="str">'Ball-by-ball live scoring & scorecards'</span>,
-    <span class="str">'Player statistics & tournament management'</span>,
-    <span class="str">'Firebase Cloud Messaging & AdMob'</span>,
+                ui: `<div class="app-header"><span><i class="fa-solid fa-baseball-bat-ball"></i> CricWorld</span></div>
+<div class="app-slide-img"><i class="fa-solid fa-baseball-bat-ball" style="color:#fbbf24;"></i></div><div class="app-card" style="font-size:0.65rem;">Ball-by-ball live scoring, scorecards, player statistics and tournament management.</div><div class="app-card" style="font-size:0.65rem;">Supabase, REST APIs, Firebase Cloud Messaging and AdMob.</div>`
+            },
+            lapubook: {
+                title: "lapubook.dart", tabTitle: "lapubook.dart", iconColor: "#41b883",
+                deviceTitle: "Android - LapuBook", terminalHeader: "sh - lapubook run",
+                code: `<span class="comment">/// LapuBook - Distributor & Retailer Management</span>
+<span class="keyword">import</span> <span class="string">'package:get/get.dart'</span>;
+
+<span class="keyword">class</span> <span class="type">LapuBookController</span> <span class="keyword">extends</span> <span class="type">GetxController</span> {
+  <span class="keyword">final</span> stack = [
+  <span class="string">'Flutter',
+  'GetX',
+  'UPI',
+  'REST API'</span>,
   ];
 }`,
-        ui: `<div class="p-hero-icon" style="background:#292418;border-color:#5c4d24;"><i class="fa-solid fa-baseball-bat-ball" style="color:#fbbf24;"></i></div>
-<div class="p-card"><b style="color:#fff;">CricWorld</b><div style="color:#bcbec4;margin-top:4px;">Live ball-by-ball cricket scoring, scorecards, tournaments, Supabase, FCM & AdMob.</div><div class="p-tags"><span class="p-tag">Supabase</span><span class="p-tag">Web</span></div></div>
-<div class="p-btns"><a class="p-btn" href="https://play.google.com/store/apps/details?id=com.tt.cricworld" target="_blank" rel="noopener">Play Store</a><a class="p-btn ghost" href="https://www.cricworld.club/landing" target="_blank" rel="noopener">Website</a></div>`
-      },
-      lapubook: {
-        name: 'lapubook.dart',
-        path: 'taha_portfolio › projects › lapubook.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'LapuBook',
-        appIcon: 'fa-solid fa-wallet',
-        code: `<span class="com">/// Distributor & Retailer Management</span>
-<span class="kw">class</span> <span class="ty">LapuBookProject</span> {
-  <span class="kw">final</span> stack = [<span class="str">'Flutter'</span>, <span class="str">'GetX'</span>, <span class="str">'UPI'</span>, <span class="str">'REST API'</span>];
-  <span class="kw">final</span> features = [
-    <span class="str">'Role-based dashboards for retailers & distributors'</span>,
-    <span class="str">'UPI payments & retailer collections'</span>,
-    <span class="str">'Transaction history & ledger management'</span>,
-  ];
-}`,
-        ui: `<div class="p-hero-icon" style="background:#192923;border-color:#2c5645;"><i class="fa-solid fa-wallet" style="color:#41b883;"></i></div>
-<div class="p-card"><b style="color:#fff;">LapuBook</b><div style="color:#bcbec4;margin-top:4px;">Secure dashboards for retailers, distributors & field officers with UPI payments and ledger.</div><div class="p-tags"><span class="p-tag">UPI</span><span class="p-tag">GetX</span></div></div>
-<div class="p-btns"><a class="p-btn" href="https://lapubook.com/Auth/Login" target="_blank" rel="noopener">Visit Website</a></div>`
-      },
-      education: {
-        name: 'education.dart',
-        path: 'taha_portfolio › lib › education.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Education',
-        appIcon: 'fa-solid fa-graduation-cap',
-        code: `<span class="kw">const</span> education = [
-  {
-    <span class="str">'degree'</span>: <span class="str">'Bachelor of Computer Application (BCA)'</span>,
-    <span class="str">'institute'</span>: <span class="str">'Integral University, Lucknow'</span>,
-    <span class="str">'duration'</span>: <span class="str">'Jul 2023 – May 2026'</span>,
-    <span class="str">'cgpa'</span>: <span class="str">'8.5 / 10'</span>,
-  },
-  {
-    <span class="str">'degree'</span>: <span class="str">'Class 12th Standard (CBSE)'</span>,
-    <span class="str">'duration'</span>: <span class="str">'2020 – 2021'</span>,
-    <span class="str">'score'</span>: <span class="str">'60%'</span>,
-  },
-];`,
-        ui: `<div class="p-card"><b style="color:#fff;">BCA (8.5 / 10 CGPA)</b><div style="color:#56a8f5;">Integral University, Lucknow</div><div style="color:#a9b1bd;">Jul 2023 – May 2026</div></div>
-<div class="p-card"><b style="color:#fff;">Class 12th (CBSE)</b><div style="color:#a9b1bd;">2020 – 2021 · 60%</div></div>`
-      },
-      achievements: {
-        name: 'ACHIEVEMENTS.md',
-        path: 'taha_portfolio › ACHIEVEMENTS.md',
-        icon: 'fa-file-lines ico-md',
-        appTitle: 'Achievements',
-        appIcon: 'fa-solid fa-trophy',
-        code: `<span class="com"># Achievements & Certifications</span>
+                ui: `<div class="app-header"><span><i class="fa-solid fa-wallet"></i> LapuBook</span></div>
+<div class="app-slide-img"><i class="fa-solid fa-wallet" style="color:#41b883;"></i></div><div class="app-card" style="font-size:0.65rem;">Secure authentication and role-based dashboards for retailers, distributors and field officers.</div><div class="app-card" style="font-size:0.65rem;">UPI payments, retailer collections, transaction history and ledger management.</div>`
+            }
+        };
 
-- **3rd of 70 teams** — Smart India Hackathon (SIH) Internal Round
-- **Applied Data Science with Python** — 12-week blended program
-- **5-Day AI Agents Intensive Course** — Google & Kaggle
-- **Pixel Verse** — Unstop National Level UI/UX Hackathon`,
-        ui: `<div class="p-card"><b style="color:#e0bb65;">3rd / 70 Teams</b><div>Smart India Hackathon (SIH) Internal Round, Integral University.</div></div>
-<div class="p-card"><b style="color:#fff;">Certifications</b><div style="color:#bcbec4;">• Applied Data Science with Python<br>• 5-Day AI Agents (Google & Kaggle)<br>• Pixel Verse UI/UX Hackathon</div></div>`
-      },
-      contact: {
-        name: 'contact.dart',
-        path: 'taha_portfolio › lib › contact.dart',
-        icon: 'fa-file-code ico-dart',
-        appTitle: 'Contact Me',
-        appIcon: 'fa-solid fa-envelope',
-        code: `<span class="kw">const</span> contact = {
-  <span class="str">'email'</span>: <span class="str">'tahashaikh535@gmail.com'</span>,
-  <span class="str">'phone'</span>: <span class="str">'+971 50 163 6729'</span>,
-  <span class="str">'linkedin'</span>: <span class="str">'in.linkedin.com/in/mohammad-taha-sheikh'</span>,
-  <span class="str">'github'</span>: <span class="str">'github.com/technotaha'</span>,
-  <span class="str">'youtube'</span>: <span class="str">'youtube.com/@technotaha'</span>,
-};`,
-        ui: `<div class="p-card"><b style="color:#fff;">Direct Contact</b><div style="color:#bcbec4;margin-top:4px;">tahashaikh535@gmail.com<br>+971 50 163 6729</div></div>
-<div class="p-btns">
-  <a class="p-btn" href="mailto:tahashaikh535@gmail.com">Send Email</a>
-  <a class="p-btn ghost" href="https://github.com/technotaha" target="_blank" rel="noopener">GitHub</a>
-  <a class="p-btn ghost" href="https://in.linkedin.com/in/mohammad-taha-sheikh" target="_blank" rel="noopener">LinkedIn</a>
-</div>`
-      },
-      pubspec: {
-        name: 'pubspec.yaml',
-        path: 'taha_portfolio › pubspec.yaml',
-        icon: 'fa-gear ico-yaml',
-        appTitle: 'pubspec.yaml',
-        appIcon: 'fa-solid fa-gear',
-        code: `<span class="kw">name:</span> taha_portfolio
-<span class="kw">description:</span> Mohammad Taha Sheikh - Flutter Developer Portfolio
-<span class="kw">version:</span> <span class="num">2.0.0+1</span>
+        function selectProject(projectId) {
+            // Update active state in side panel
+            document.querySelectorAll('.tree-item[data-id]').forEach(item => item.classList.toggle('active', item.dataset.id === projectId));
 
-<span class="kw">dependencies:</span>
-  <span class="ty">flutter:</span> sdk
-  <span class="ty">get:</span> ^<span class="num">4.6.6</span>
-  <span class="ty">riverpod:</span> ^<span class="num">2.5.1</span>
-  <span class="ty">supabase_flutter:</span> ^<span class="num">2.5.0</span>
-  <span class="ty">firebase_core:</span> ^<span class="num">3.0.0</span>`,
-        ui: `<div class="p-card"><b style="color:#fff;">taha_portfolio v2.0.0+1</b><div style="color:#bcbec4;margin-top:4px;">Android Studio New UI Dark theme.<br>Fully responsive across PC, Tablet & Phone.</div></div>`
-      }
-    };
+            // Update editor tab, icon & code
+            const tabTitle = document.getElementById('editor-tab-title');
+            tabTitle.innerHTML = `<i class="fa-solid fa-file-code" style="color: ${projectData[projectId].iconColor};"></i> ${projectData[projectId].tabTitle}`;
+            
+            const codeArea = document.getElementById('editor-code');
+            codeArea.innerHTML = projectData[projectId].code;
 
-    const openTabs = ['main'];
-    let activeFile = 'main';
+            // Update phone frame
+            const emulatorTitle = document.getElementById('emulator-device-title');
+            emulatorTitle.innerHTML = `<i class="fa-solid fa-mobile-screen"></i> ${projectData[projectId].deviceTitle}`;
 
-    function renderTabs() {
-      const tabsEl = document.getElementById('editor-tabs');
-      tabsEl.innerHTML = openTabs.map(id => {
-        const f = files[id];
-        return `<div class="tab ${id === activeFile ? 'active' : ''}" onclick="selectFile('${id}')">
-          <i class="fa-solid ${f.icon}"></i><span>${f.name}</span>
-        </div>`;
-      }).join('');
-    }
+            const phoneHeader = document.getElementById('phone-terminal-header-text');
+            phoneHeader.textContent = projectData[projectId].terminalHeader;
 
-    function selectFile(id) {
-      activeFile = id;
-      if (!openTabs.includes(id)) openTabs.push(id);
-      const f = files[id];
+            const appScreen = document.getElementById('phone-app-screen');
+            appScreen.style.opacity = '0';
+            setTimeout(() => {
+                appScreen.innerHTML = projectData[projectId].ui;
+                appScreen.style.opacity = '1';
+            }, 150);
+        }
 
-      document.querySelectorAll('.tree-row[data-file]').forEach(el => {
-        el.classList.toggle('active', el.dataset.file === id);
-      });
-
-      document.getElementById('breadcrumbs').innerHTML = `<i class="fa-brands fa-android" style="color:#3ddc84;"></i> ${f.path}`;
-      document.getElementById('status-file').textContent = f.path.replaceAll(' › ', '/');
-
-      const lines = f.code.split('\n');
-      document.getElementById('line-nums').innerHTML = lines.map((_, i) => i + 1).join('<br>');
-      document.getElementById('code-body').innerHTML = f.code;
-
-      document.getElementById('phone-appbar').innerHTML = `<i class="${f.appIcon}" style="color:#56a8f5;"></i><span>${f.appTitle}</span>`;
-      document.getElementById('phone-screen').innerHTML = f.ui;
-
-      renderTabs();
-      closeDrawers();
-    }
-
-    function runHotReload(msg) {
-      const log = document.getElementById('logcat-body');
-      const div = document.createElement('div');
-      div.className = 'log-ok';
-      div.textContent = `✓ ${msg}`;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function closeDrawers() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('emulator-pane').classList.remove('open');
-    }
-
-    document.getElementById('btn-explorer').addEventListener('click', () => {
-      const s = document.getElementById('sidebar');
-      document.getElementById('emulator-pane').classList.remove('open');
-      s.classList.toggle('open');
-    });
-
-    document.getElementById('btn-emulator').addEventListener('click', () => {
-      const e = document.getElementById('emulator-pane');
-      document.getElementById('sidebar').classList.remove('open');
-      e.classList.toggle('open');
-    });
-
-    document.querySelectorAll('.tree-row[data-file]').forEach(row => {
-      row.addEventListener('click', () => selectFile(row.dataset.file));
-    });
-
-    selectFile('main');
-  </script>
+        // Initialize with default project
+        window.onload = function() {
+            selectProject('wowfashion');
+        };
+    
+        const menu = document.querySelector('.nav-links');
+        document.querySelector('.menu-btn').onclick = () => menu.classList.toggle('open');
+        menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+        if ('IntersectionObserver' in window) {
+            document.documentElement.classList.add('js');
+            const io = new IntersectionObserver(es => es.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+            }), { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+        }
+    </script>
 </body>
 </html>
