@@ -807,9 +807,10 @@
         }
     
         section { scroll-margin-top: 80px; }
-        .hero-actions { display:flex; gap:1.25rem; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:1.5rem; }
-        .hero-actions a:not(.btn-glow) { color:var(--text-muted); font-size:1.5rem; }
-        .hero-actions a:not(.btn-glow):hover { color:var(--primary-glow); }
+        .hero-actions { display:flex; flex-direction:column; align-items:center; gap:1.25rem; margin-top:1.5rem; }
+        .hero-buttons, .hero-social { display:flex; justify-content:center; flex-wrap:wrap; gap:1.25rem; }
+        .hero-social a { color:var(--text-muted); font-size:1.5rem; }
+        .hero-social a:hover { color:var(--primary-glow); }
         .avatar { width:140px; height:140px; object-fit:cover; border-radius:50%; border:3px solid var(--primary-glow); margin-bottom:1.5rem; }
         .proj-sub { color:var(--primary-glow); font-size:0.85rem; font-weight:700; margin-bottom:0.5rem; }
         .proj-links { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem; }
@@ -884,10 +885,15 @@
                 <h1 class="hero-title">Developing Seamless <span>Cross-Platform Interfaces</span></h1>
                 <p class="section-subtitle">Mohammad Taha Sheikh · Flutter &amp; Android Developer building apps with GetX, Clean Architecture, REST APIs, Firebase and Supabase</p>
                 <div class="hero-actions">
-                    <a href="#projects" class="btn-glow">View Projects</a>
-                    <a href="https://github.com/technotaha" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://in.linkedin.com/in/mohammad-taha-sheikh" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://youtube.com/@technotaha" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <div class="hero-buttons">
+                        <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn-glow"><i class="fa-solid fa-file-lines"></i>&nbsp;View Resume</a>
+                        <a href="#projects" class="btn-glow">View Projects</a>
+                    </div>
+                    <div class="hero-social">
+                        <a href="https://github.com/technotaha" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://in.linkedin.com/in/mohammad-taha-sheikh" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://youtube.com/@technotaha" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
                 </div>
             </div>
 
