@@ -848,6 +848,11 @@
             .skills-grid,
             .projects-masonry { grid-template-columns: minmax(0, 1fr); }
         }
+
+        .phone-screen-content > * { flex-shrink: 0; }
+        .phone-screen-content .proj-links { flex-direction: column; gap: 6px; margin-top: auto; }
+        .phone-screen-content .proj-links a { text-align: center; font-size: 0.7rem; padding: 0.45rem; }
+        
     </style>
 </head>
 <body>
@@ -966,8 +971,7 @@
             <div class="about-grid">
                 <div class="about-text">
                     <img class="avatar" src="assets/taha.jpg" alt="Mohammad Taha Sheikh" onerror="this.remove()">
-                    <h3 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 1.5rem;">Designing performance-focused applications from Lucknow.</h3>
-                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.2rem;">
+                        <h3 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 1.5rem;">Designing performance-focused applications.</h3>                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.2rem;">
                         Currently developing mobile products at Tech FusionCode Technologies Pvt. Ltd. I focus on optimizing API architectures, crafting responsive interfaces, and establishing structured state management systems with Dart and Firebase.
                     </p>
                     <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.2rem;">
@@ -1389,7 +1393,10 @@
             const appScreen = document.getElementById('phone-app-screen');
             appScreen.style.opacity = '0';
             setTimeout(() => {
-                appScreen.innerHTML = projectData[projectId].ui;
+                const name = projectData[projectId].deviceTitle.replace('Android - ', '');
+                const card = [...document.querySelectorAll('.projects-masonry .glass-card')]
+                .find(c => c.querySelector('.proj-title').textContent.trim() === name);
+                appScreen.innerHTML = projectData[projectId].ui + (card?.querySelector('.proj-links').outerHTML ?? '');
                 appScreen.style.opacity = '1';
             }, 150);
         }
